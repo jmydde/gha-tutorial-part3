@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Unsafe - expression inside the script
-        run: echo "Title: ${{ github.event.pull_request.title }}"
+        run: echo "The title is ${{ github.event.pull_request.title }}"
       - name: Safe - value passed as an environment variable
         env:
           TITLE: ${{ github.event.pull_request.title }}
-        run: echo "Title: $TITLE"
+        run: echo "The title is $TITLE"
 
   oidc-claims:
     runs-on: ubuntu-latest
