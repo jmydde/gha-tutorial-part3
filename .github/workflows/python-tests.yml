@@ -1,0 +1,35 @@
+name: Python tests
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: Runner to test on
+        type: string
+        default: ubuntu-latest
+      python-version:
+        description: Python version to test with
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: setup
+        uses: $/.github/actions/setup-project
+        with:
+          python-version: ${{ inputs.python-version }}
+      - run: echo "Testing on Python ${{ steps.setup.outputs.python-version }}"
+      - run: pytest -v --junitxml=test-results/junit.xml
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ inputs.os }}-${{ inputs.python-version }}
+          path: test-results/
+          retention-days: 7
