@@ -21,6 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-project
+      - uses: actions/cache@v6
+        with:
+          path: .ruff_cache
+          key: ruff-${{ github.sha }}
       - run: ruff check .
 
   test:
